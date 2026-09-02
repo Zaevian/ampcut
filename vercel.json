@@ -5,6 +5,10 @@
     {
       "source": "/media/:path*",
       "destination": "https://cdn.jsdelivr.net/gh/Zaevian/ampcut@main/public/media/:path*"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
     }
   ]
 }

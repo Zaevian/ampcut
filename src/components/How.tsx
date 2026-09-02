@@ -3,8 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 const steps = [
   {
     n: '01',
-    title: 'Text me the date',
-    body: 'Venue, set time, who’s on the bill. I’ll tell you if I’m free and which package fits.',
+    title: 'Book the night',
+    body: 'Pick a date, venue, and cut. I’ll confirm within 24 hours.',
   },
   {
     n: '02',
@@ -38,7 +38,7 @@ export default function How() {
     >
       <p className="kicker">How it works</p>
       <h2 className="display">Four moves.</h2>
-      <p className="lead">No strategy deck. Text the date. I show up. You get the cut.</p>
+      <p className="lead">No strategy deck. Book the night. I show up. You get the cut.</p>
 
       <ol className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 min-[760px]:grid-cols-4 bp:gap-x-6">
         {steps.map((step) => (

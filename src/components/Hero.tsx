@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { MAIL, media } from '../data/media.ts'
+import { media } from '../data/media.ts'
+import { go } from '../nav.ts'
 import { scrollToSection } from '../scroll.ts'
-import ContactButton from './ContactButton.tsx'
 import Nav from './Nav.tsx'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -137,12 +137,12 @@ export default function Hero() {
           animate={shown}
           transition={{ delay: delay(2.45), duration: reduce ? 0 : 0.6, ease }}
         >
-          <ContactButton intent="book" fill>
-            Text Me
-          </ContactButton>
-          <a className="btn btn-line" href={MAIL}>
+          <button type="button" className="btn btn-fill" onClick={() => go('/ask')}>
+            Ask me a question
+          </button>
+          <button type="button" className="btn btn-line" onClick={() => go('/book')}>
             Book a night
-          </a>
+          </button>
           <button type="button" className="btn btn-line" onClick={watchSamples}>
             Watch samples
           </button>

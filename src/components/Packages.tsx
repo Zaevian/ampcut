@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import ContactButton from './ContactButton.tsx'
+import { go } from '../nav.ts'
 
 const packages = [
   {
@@ -28,6 +28,7 @@ const packages = [
       </>
     ),
     fill: true,
+    pkg: 'recap',
   },
   {
     featured: false,
@@ -51,6 +52,7 @@ const packages = [
       </>
     ),
     fill: false,
+    pkg: 'film',
   },
   {
     featured: false,
@@ -74,6 +76,7 @@ const packages = [
       </>
     ),
     fill: false,
+    pkg: 'mv',
   },
 ]
 
@@ -120,13 +123,13 @@ export default function Packages() {
             </ul>
             <div className="mt-auto pt-8">
               {card.price}
-              <ContactButton
-                intent={card.title}
-                fill={card.fill}
-                className="mt-5 w-full"
+              <button
+                type="button"
+                className={`mt-5 w-full btn ${card.fill ? 'btn-fill' : 'btn-line'}`}
+                onClick={() => go(`/book?pkg=${card.pkg}`)}
               >
-                Select / Text Me
-              </ContactButton>
+                Select
+              </button>
             </div>
           </article>
         ))}

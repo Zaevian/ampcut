@@ -1,3 +1,4 @@
+import { go } from '../nav.ts'
 import { scrollToSection } from '../scroll.ts'
 
 const links = [
@@ -28,6 +29,15 @@ export default function Nav() {
               </a>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              className="nav-type transition-colors hover:text-teal"
+              onClick={() => go('/book')}
+            >
+              Book
+            </button>
+          </li>
         </ul>
       </div>
     </nav>

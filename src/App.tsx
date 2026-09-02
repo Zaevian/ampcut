@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import About from './components/About.tsx'
+import AskPage from './components/AskPage.tsx'
+import BookingShell from './components/booking/BookingShell.tsx'
 import Footer from './components/Footer.tsx'
 import Grain from './components/Grain.tsx'
 import Hero from './components/Hero.tsx'
@@ -10,10 +12,30 @@ import NightsRail from './components/NightsRail.tsx'
 import Packages from './components/Packages.tsx'
 import Toast from './components/Toast.tsx'
 import Work from './components/Work.tsx'
+import { viewFromPath } from './nav.ts'
 import { scrollToSection, setLenis } from './scroll.ts'
 
 export default function App() {
+  const [path, setPath] = useState(() => window.location.pathname)
+  const [search, setSearch] = useState(() => window.location.search)
+  const view = viewFromPath(path)
+
   useEffect(() => {
+    const sync = () => {
+      setPath(window.location.pathname)
+      setSearch(window.location.search)
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
+  useEffect(() => {
+    if (view !== 'home') {
+      setLenis(null)
+      return
+    }
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
       setLenis(null)
@@ -49,19 +71,25 @@ export default function App() {
       setLenis(null)
       lenis.destroy()
     }
-  }, [])
+  }, [view])
 
   return (
     <>
       <Grain />
       <Toast />
-      <Hero />
-      <NightsRail />
-      <Work />
-      <Packages />
-      <How />
-      <About />
-      <Footer />
+      {view === 'book' && <BookingShell key={search} />}
+      {view === 'ask' && <AskPage />}
+      {view === 'home' && (
+        <>
+          <Hero />
+          <NightsRail />
+          <Work />
+          <Packages />
+          <How />
+          <About />
+          <Footer />
+        </>
+      )}
     </>
   )
 }

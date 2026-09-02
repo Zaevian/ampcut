@@ -267,3 +267,44 @@ body {
   text-transform: uppercase;
   color: var(--ink);
 }
+
+.book-page {
+  min-height: 100svh;
+  background:
+    radial-gradient(60% 50% at 92% 0%, rgba(46, 196, 182, 0.14), transparent 62%),
+    radial-gradient(55% 45% at 18% 92%, rgba(232, 92, 42, 0.16), transparent 64%),
+    var(--bg);
+}
+
+.book-card {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  font-family: Sora, sans-serif;
+  font-size: 16px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.18);
+}
+
+.field-input::placeholder {
+  color: rgba(183, 191, 194, 0.55);
+}
