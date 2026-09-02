@@ -1,34 +1,3 @@
-export type SendPayload = {
-  type?: 'booking' | 'question'
-  booking?: {
-    scheduling?: {
-      primaryDate?: string | null
-      primaryTime?: string | null
-      backupDate?: string | null
-      backupTime?: string | null
-    }
-    package?: {
-      id?: string | null
-      name?: string
-      rateLabel?: string
-      price?: number
-    }
-    venue?: {
-      name?: string
-      isCustom?: boolean
-      customText?: string
-    }
-    contact?: { phone?: string; email?: string }
-    payment?: { method?: string; paid?: boolean }
-  }
-  question?: {
-    name?: string
-    phone?: string
-    email?: string
-    message?: string
-  }
-}
-
 const OWNER_EMAIL = 'zaeviphoto@gmail.com'
 const DEFAULT_FROM = 'AmpCut <onboarding@resend.dev>'
 
@@ -38,20 +7,20 @@ const PAYMENT_HANDLES = {
   paypal: '@zaeviphoto',
 }
 
-export function escapeHtml(value: string) {
-  return value
+export function escapeHtml(value) {
+  return String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 }
 
-function clip(value: unknown, max: number) {
+function clip(value, max) {
   if (typeof value !== 'string') return ''
   return value.trim().slice(0, max)
 }
 
-function formatMoney(amount: number) {
+function formatMoney(amount) {
   if (!amount || amount <= 0) return 'Ask / quote'
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -60,7 +29,7 @@ function formatMoney(amount: number) {
   }).format(amount)
 }
 
-function wrap(inner: string) {
+function wrap(inner) {
   return `<!DOCTYPE html>
 <html>
 <body style="margin:0;padding:0;background:#050608;color:#eef4f4">
@@ -71,7 +40,7 @@ function wrap(inner: string) {
 </html>`
 }
 
-function bookingSummary(booking: NonNullable<SendPayload['booking']>) {
+function bookingSummary(booking) {
   const venueName = booking.venue?.isCustom
     ? booking.venue?.customText || 'Custom venue'
     : booking.venue?.name || '—'
@@ -87,7 +56,7 @@ function bookingSummary(booking: NonNullable<SendPayload['booking']>) {
   return { venueName, schedule, backup, pkg, price: booking.package?.price ?? 0 }
 }
 
-function ownerBookingHtml(booking: NonNullable<SendPayload['booking']>) {
+function ownerBookingHtml(booking) {
   const s = bookingSummary(booking)
   const paymentHtml =
     booking.payment?.method === 'app'
@@ -120,7 +89,7 @@ function ownerBookingHtml(booking: NonNullable<SendPayload['booking']>) {
   `)
 }
 
-function clientBookingHtml(booking: NonNullable<SendPayload['booking']>) {
+function clientBookingHtml(booking) {
   const s = bookingSummary(booking)
   return wrap(`
     <p style="margin:0 0 6px;letter-spacing:0.16em;text-transform:uppercase;font-size:11px;color:#e85c2a;font-weight:700">AmpCut</p>
@@ -136,7 +105,7 @@ function clientBookingHtml(booking: NonNullable<SendPayload['booking']>) {
   `)
 }
 
-function ownerQuestionHtml(q: NonNullable<SendPayload['question']>) {
+function ownerQuestionHtml(q) {
   return wrap(`
     <p style="margin:0 0 6px;letter-spacing:0.16em;text-transform:uppercase;font-size:11px;color:#2ec4b6;font-weight:700">AmpCut</p>
     <h2 style="color:#eef4f4;margin:0 0 8px;font-size:26px">New question</h2>
@@ -158,11 +127,7 @@ function clientQuestionHtml() {
   `)
 }
 
-async function sendEmail(
-  key: string,
-  from: string,
-  payload: { to: string; subject: string; html: string; replyTo?: string },
-) {
+async function sendEmail(key, from, payload) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -184,8 +149,8 @@ async function sendEmail(
   return { ok: true, skipped: false }
 }
 
-export async function processSend(raw: unknown, apiKey: string | undefined) {
-  const payload = (raw ?? {}) as SendPayload
+export async function processSend(raw, apiKey) {
+  const payload = raw ?? {}
   const type = payload.type === 'question' ? 'question' : 'booking'
   const from = process.env.RESEND_FROM_EMAIL || DEFAULT_FROM
 
@@ -228,7 +193,7 @@ export async function processSend(raw: unknown, apiKey: string | undefined) {
     return { ok: false, error: 'Phone is required', status: 400 }
   }
 
-  const safeBooking: NonNullable<SendPayload['booking']> = {
+  const safeBooking = {
     scheduling: {
       primaryDate: clip(booking.scheduling?.primaryDate, 32) || null,
       primaryTime: clip(booking.scheduling?.primaryTime, 32) || null,
@@ -274,4 +239,22 @@ export async function processSend(raw: unknown, apiKey: string | undefined) {
     : { ok: false, skipped: true, reason: 'No client email provided' }
 
   return { ok: true, owner, client, status: 200 }
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    res.status(405).json({ ok: false, error: 'Method not allowed' })
+    return
+  }
+
+  try {
+    const result = await processSend(req.body, process.env.RESEND_API_KEY)
+    const { status, ...body } = result
+    res.status(status ?? 200).json(body)
+  } catch (err) {
+    res.status(400).json({
+      ok: false,
+      error: err instanceof Error ? err.message : 'Invalid payload',
+    })
+  }
 }

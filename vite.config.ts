@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { processSend } from './server/mail.ts'
+import { processSend } from './api/send.js'
 
 function sendApi(apiKey: string | undefined): Plugin {
   return {
