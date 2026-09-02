@@ -1,5 +1,10 @@
 {
-  "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/media/:path*",
+      "destination": "https://cdn.jsdelivr.net/gh/Zaevian/ampcut@main/public/media/:path*"
+    }
+  ]
 }
