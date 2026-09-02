@@ -1,7 +1,6 @@
-export const PHONE_E164 = '+18505550100'
-export const PHONE_DISPLAY = '850-555-0100'
-export const EMAIL = 'hello@ampcut.studio'
-export const COPY_TOAST = `Number copied — ${PHONE_DISPLAY}`
+export const PHONE_E164 = '+18505701415'
+export const PHONE_DISPLAY = '850-570-1415'
+export const EMAIL = 'zaeviphoto@gmail.com'
 
 export function isMobileDevice() {
   if (typeof navigator === 'undefined') return false
@@ -23,11 +22,13 @@ export function contactCopy(intent: string) {
     return {
       subject: 'AmpCut — Book a night',
       body: 'I want to book a night.',
+      toast: `Number copied — ${PHONE_DISPLAY}`,
     }
   }
   return {
     subject: `AmpCut — ${intent}`,
     body: `I want to book: ${intent}.`,
+    toast: `Number copied — ${intent}`,
   }
 }
 

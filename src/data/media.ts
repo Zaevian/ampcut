@@ -1,7 +1,8 @@
 // REPLACE FILES IN /public/media — keep filenames.
 
-export const MAIL = 'mailto:hello@ampcut.studio?subject=Book%20a%20night'
-export const EMAIL = 'hello@ampcut.studio'
+export const MAIL =
+  'mailto:zaeviphoto@gmail.com?subject=Book%20a%20night'
+export const EMAIL = 'zaeviphoto@gmail.com'
 
 export const media = {
   hero: '/media/hero.mp4',

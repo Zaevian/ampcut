@@ -10,17 +10,22 @@ import NightsRail from './components/NightsRail.tsx'
 import Packages from './components/Packages.tsx'
 import Toast from './components/Toast.tsx'
 import Work from './components/Work.tsx'
+import { scrollToSection, setLenis } from './scroll.ts'
 
 export default function App() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
+    if (reduced) {
+      setLenis(null)
+      return
+    }
 
     const lenis = new Lenis({
       lerp: 0.09,
       smoothWheel: true,
-      anchors: true,
+      anchors: false,
     })
+    setLenis(lenis)
 
     let frame = 0
     const raf = (time: number) => {
@@ -29,8 +34,19 @@ export default function App() {
     }
     frame = requestAnimationFrame(raf)
 
+    const onHash = () => {
+      const id = window.location.hash.replace('#', '')
+      if (id) scrollToSection(id)
+    }
+    window.addEventListener('hashchange', onHash)
+    if (window.location.hash) {
+      requestAnimationFrame(onHash)
+    }
+
     return () => {
+      window.removeEventListener('hashchange', onHash)
       cancelAnimationFrame(frame)
+      setLenis(null)
       lenis.destroy()
     }
   }, [])

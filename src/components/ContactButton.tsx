@@ -1,6 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import {
-  COPY_TOAST,
   PHONE_DISPLAY,
   contactCopy,
   isMobileDevice,
@@ -25,7 +24,7 @@ export default function ContactButton({
   ...rest
 }: Props) {
   const onClick = async () => {
-    const { subject, body } = contactCopy(intent)
+    const { subject, body, toast } = contactCopy(intent)
     if (isMobileDevice()) {
       window.location.href = smsHref(body)
       return
@@ -33,9 +32,9 @@ export default function ContactButton({
     try {
       await navigator.clipboard.writeText(PHONE_DISPLAY)
     } catch {
-      /* still show the number */
+      /* still toast and open mail */
     }
-    showToast(COPY_TOAST)
+    showToast(toast)
     window.setTimeout(() => {
       window.location.href = mailHref(subject, body)
     }, 180)
@@ -46,7 +45,7 @@ export default function ContactButton({
       type="button"
       className={
         look === 'text'
-          ? `min-h-0 cursor-pointer border-0 bg-transparent p-0 text-left font-body text-[17px] font-normal normal-case tracking-normal text-ink hover:text-teal ${className}`
+          ? `inline-flex min-h-[48px] cursor-pointer items-center border-0 bg-transparent px-1 py-0 text-left font-body text-[17px] font-normal normal-case tracking-normal text-ink hover:text-teal ${className}`
           : `btn ${fill ? 'btn-fill' : 'btn-line'} ${className}`
       }
       onClick={onClick}

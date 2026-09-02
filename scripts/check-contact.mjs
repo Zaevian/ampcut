@@ -15,8 +15,14 @@ const checks = [
   film.body.includes('Live concert film'),
   mv.body.includes('Music video / session'),
   book.body === 'I want to book a night.',
-  smsHref(recap.body).startsWith('sms:+18505550100'),
-  mailHref(recap.subject, recap.body).includes('mailto:hello@ampcut.studio'),
+  recap.toast === 'Number copied — Recap night',
+  film.toast === 'Number copied — Live concert film',
+  mv.toast === 'Number copied — Music video / session',
+  recap.toast !== film.toast && film.toast !== mv.toast,
+  smsHref(recap.body).startsWith('sms:+18505701415'),
+  smsHref(recap.body).includes(encodeURIComponent('Recap night')),
+  mailHref(recap.subject, recap.body).includes('mailto:zaeviphoto@gmail.com'),
+  mailHref(film.subject, film.body).includes('Live%20concert%20film'),
   mailHref(recap.subject, recap.body).includes('AmpCut'),
 ]
 

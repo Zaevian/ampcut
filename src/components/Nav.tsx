@@ -1,3 +1,5 @@
+import { scrollToSection } from '../scroll.ts'
+
 const links = [
   { href: '#work', label: 'Work' },
   { href: '#nights', label: 'Nights' },
@@ -12,7 +14,16 @@ export default function Nav() {
         <ul className="flex items-center gap-4 bp:gap-6">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="nav-type transition-colors hover:text-teal">
+              <a
+                href={link.href}
+                className="nav-type transition-colors hover:text-teal"
+                onClick={(event) => {
+                  event.preventDefault()
+                  const id = link.href.slice(1)
+                  scrollToSection(id)
+                  history.replaceState(null, '', link.href)
+                }}
+              >
                 {link.label}
               </a>
             </li>

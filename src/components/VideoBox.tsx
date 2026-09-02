@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 
 type Props = {
@@ -8,15 +8,29 @@ type Props = {
   meta: string
 }
 
+const PAUSE_EVENT = 'ampcut-pause-videos'
+
 export default function VideoBox({ src, poster, title, meta }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
   const [posterOk, setPosterOk] = useState(true)
 
+  useEffect(() => {
+    const onPauseOthers = (event: Event) => {
+      const except = (event as CustomEvent<HTMLVideoElement | null>).detail
+      const video = videoRef.current
+      if (!video || video === except) return
+      video.pause()
+    }
+    window.addEventListener(PAUSE_EVENT, onPauseOthers)
+    return () => window.removeEventListener(PAUSE_EVENT, onPauseOthers)
+  }, [])
+
   const toggle = () => {
     const video = videoRef.current
     if (!video) return
     if (video.paused) {
+      window.dispatchEvent(new CustomEvent(PAUSE_EVENT, { detail: video }))
       void video.play().then(
         () => setPlaying(true),
         () => setPlaying(false),

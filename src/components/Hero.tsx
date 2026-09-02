@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { MAIL } from '../data/media.ts'
-import { media } from '../data/media.ts'
+import { MAIL, media } from '../data/media.ts'
+import { scrollToSection } from '../scroll.ts'
 import ContactButton from './ContactButton.tsx'
 import Nav from './Nav.tsx'
 
@@ -16,9 +16,8 @@ export default function Hero() {
   const [videoOk, setVideoOk] = useState(false)
 
   const watchSamples = () => {
-    document.getElementById('work')?.scrollIntoView({
-      behavior: reduce ? 'auto' : 'smooth',
-    })
+    scrollToSection('work')
+    history.replaceState(null, '', '#work')
   }
 
   return (

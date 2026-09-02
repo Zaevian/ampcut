@@ -54,7 +54,7 @@ body {
 #nights,
 #choose,
 #how {
-  scroll-margin-top: 0.5rem;
+  scroll-margin-top: 0;
 }
 
 ::selection {

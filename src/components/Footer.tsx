@@ -18,21 +18,15 @@ export default function Footer() {
       <p className="mt-6 font-display text-[15px] font-bold uppercase tracking-[0.12em] text-ink">
         Concert / DJ / club recaps · Tallahassee
       </p>
-      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-[17px] font-normal">
-        <ContactButton intent="book" look="text">
-          {PHONE_DISPLAY}
-        </ContactButton>
-        <span className="text-teal">·</span>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <ContactButton intent="book">{PHONE_DISPLAY}</ContactButton>
         <a
-          className="text-ink transition-colors hover:text-teal"
+          className="btn btn-line"
           href={`mailto:${EMAIL}`}
         >
           {EMAIL}
         </a>
-      </p>
-      <p className="mt-8 text-[14px] font-normal text-muted">
-        Placeholder contact · swap the number when you’re ready.
-      </p>
+      </div>
     </footer>
   )
 }
