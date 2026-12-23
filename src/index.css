@@ -193,13 +193,13 @@ body {
 
 .tile-land {
   flex: 0 0 min(520px, 82vw);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   scroll-snap-align: start;
 }
 
 .tile-vert {
   flex: 0 0 min(270px, 54vw);
-  aspect-ratio: 9 / 14;
+  aspect-ratio: 9 / 16;
   scroll-snap-align: start;
 }
 
@@ -307,4 +307,40 @@ body {
 
 .field-input::placeholder {
   color: rgba(183, 191, 194, 0.55);
+}
+
+.media-ctrl {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--ink);
+  padding: 0.4rem 0.7rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.media-ctrl:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.media-seek,
+.media-player input[type='range'] {
+  accent-color: var(--orange);
+  min-height: 28px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

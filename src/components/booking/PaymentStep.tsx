@@ -13,22 +13,26 @@ export default function PaymentStep() {
   const hasQuote = selectedPackage.price > 0
   const totalAmount = selectedPackage.price
 
-  const proceedWithMethod = () => {
+  const proceedWithMethod = (claim: boolean) => {
     if (!paymentMethod) {
       setMethodError('Pick a payment method to continue.')
       return
     }
     setMethodError(null)
-    dispatch({
-      type: 'UPDATE_PAYMENT',
-      payload: { method: paymentMethod, paid: paymentMethod === 'app' && hasQuote },
-    })
+    if (claim) {
+      dispatch({ type: 'CLAIM_PAYMENT' })
+    } else {
+      dispatch({
+        type: 'UPDATE_PAYMENT',
+        payload: { method: paymentMethod, claim: 'none' },
+      })
+    }
     nextStep()
   }
 
   const methodOptions = [
     { id: 'app' as const, label: 'Pay by App', sub: 'Cash App · Venmo · PayPal' },
-    { id: 'in-person' as const, label: 'Pay at the night', sub: 'Reserve now, pay when I show up' },
+    { id: 'in-person' as const, label: 'Pay at the night', sub: 'Request the date, pay when I show up' },
   ]
 
   return (
@@ -53,7 +57,11 @@ export default function PaymentStep() {
             {selectedPackage.name || 'Package'}
             {selectedPackage.rateLabel ? ` · ${selectedPackage.rateLabel}` : ''}
           </span>
-          <span className="font-semibold text-ink">{formatMoney(totalAmount)}</span>
+          <span className="font-semibold text-ink">
+            {selectedPackage.rateLabel === 'from $700' || selectedPackage.rateLabel === 'Ask'
+              ? selectedPackage.rateLabel
+              : formatMoney(totalAmount)}
+          </span>
         </div>
       </motion.div>
 
@@ -98,11 +106,21 @@ export default function PaymentStep() {
                 <p className="text-[15px] text-ink">
                   {hasQuote ? (
                     <>
-                      Send <span className="font-semibold">{formatMoney(totalAmount)}</span> to one
-                      of the handles below, then tap I’ve paid.
+                      {selectedPackage.rateLabel === 'from $700' ? (
+                        <>
+                          The starting quote is <span className="font-semibold">from $700</span>.
+                          Send that amount to one of the handles below, then tap I’ve paid.
+                        </>
+                      ) : (
+                        <>
+                          Send <span className="font-semibold">{formatMoney(totalAmount)}</span> to one
+                          of the handles below, then tap I’ve paid.
+                        </>
+                      )}{' '}
+                      That records a payment claim only. AmpCut still has to verify it.
                     </>
                   ) : (
-                    <>We’ll quote after we talk. Send a deposit if you want — or reserve and pay later.</>
+                    <>We’ll quote after we talk. A deposit is optional and stays unverified until I check it.</>
                   )}
                 </p>
                 <div className="grid gap-3 sm:grid-cols-3">
@@ -117,7 +135,7 @@ export default function PaymentStep() {
                 </div>
                 <motion.button
                   type="button"
-                  onClick={proceedWithMethod}
+                  onClick={() => proceedWithMethod(hasQuote)}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   className="btn btn-fill w-full"
@@ -131,20 +149,21 @@ export default function PaymentStep() {
               <div className="space-y-4">
                 <div className="rounded-xl border border-line bg-bg-2 p-4">
                   <p className="font-display text-[1.05rem] font-bold uppercase tracking-[0.04em] text-ink">
-                    Reserve now, pay at the night
+                    Request now, pay at the night
                   </p>
                   <p className="mt-1 text-[15px] text-muted">
-                    Your spot is held. Bring cash or pay by app when I show up.
+                    This sends a request. The date is not held until I confirm availability.
+                    Bring cash or pay by app when I show up.
                   </p>
                 </div>
                 <motion.button
                   type="button"
-                  onClick={proceedWithMethod}
+                  onClick={() => proceedWithMethod(false)}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   className="btn btn-fill"
                 >
-                  Reserve my night →
+                  Continue with request →
                 </motion.button>
               </div>
             )}

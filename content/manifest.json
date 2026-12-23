@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-23T00:00:00.000Z",
+  "notice": "Staging sample catalog. Placeholder preview files only. Real approved media will be served from external CDN or object storage, not committed to git. Band and show names are neutral placeholders.",
+  "media_base_url": null,
+  "performances": [
+    {
+      "performance_id": "perf-placeholder-hero",
+      "band_artist": "Band placeholder 00",
+      "show_event": "Show placeholder hero",
+      "date": "2026-01-01",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-hero",
+          "reel_type": "hero",
+          "label": "Hero sample",
+          "aspect_ratio": "16:9",
+          "duration_sec": 30,
+          "poster": "/media/pit.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/hero.mp4"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-001",
+      "band_artist": "Band placeholder 01",
+      "show_event": "Show placeholder A",
+      "date": "2026-01-08",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-recap-01",
+          "reel_type": "recap",
+          "label": "Recap 01",
+          "aspect_ratio": "16:9",
+          "duration_sec": 10,
+          "poster": "/media/recap1.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/recap-01.mp4"
+        },
+        {
+          "reel_id": "reel-placeholder-still-band",
+          "reel_type": "still",
+          "label": "Band",
+          "aspect_ratio": "16:9",
+          "duration_sec": 0,
+          "poster": "/media/band.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/band.jpg"
+        },
+        {
+          "reel_id": "reel-placeholder-still-pit",
+          "reel_type": "still",
+          "label": "Pit",
+          "aspect_ratio": "16:9",
+          "duration_sec": 0,
+          "poster": "/media/pit.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/pit.jpg"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-002",
+      "band_artist": "Band placeholder 02",
+      "show_event": "Show placeholder B",
+      "date": "2026-01-15",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-recap-02",
+          "reel_type": "recap",
+          "label": "Recap 02",
+          "aspect_ratio": "16:9",
+          "duration_sec": 10,
+          "poster": "/media/recap2.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/recap-02.mp4"
+        },
+        {
+          "reel_id": "reel-placeholder-still-openers",
+          "reel_type": "still",
+          "label": "Openers",
+          "aspect_ratio": "16:9",
+          "duration_sec": 0,
+          "poster": "/media/openers.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/openers.jpg"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-003",
+      "band_artist": "Band placeholder 03",
+      "show_event": "Show placeholder C",
+      "date": "2026-01-22",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-recap-03",
+          "reel_type": "recap",
+          "label": "Recap 03",
+          "aspect_ratio": "16:9",
+          "duration_sec": 10,
+          "poster": "/media/recap3.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/recap-03.mp4"
+        },
+        {
+          "reel_id": "reel-placeholder-still-recap",
+          "reel_type": "still",
+          "label": "Recap",
+          "aspect_ratio": "9:16",
+          "duration_sec": 0,
+          "poster": "/media/recap1.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/recap1.jpg"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-004",
+      "band_artist": "Band placeholder 04",
+      "show_event": "Show placeholder D",
+      "date": "2026-01-29",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-recap-04",
+          "reel_type": "recap",
+          "label": "Recap 04",
+          "aspect_ratio": "16:9",
+          "duration_sec": 10,
+          "poster": "/media/recap1.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/recap-04.mp4"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-dj",
+      "band_artist": "Artist placeholder DJ",
+      "show_event": "Show placeholder DJ night",
+      "date": "2026-02-05",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-dj-vertical",
+          "reel_type": "vertical",
+          "label": "DJ",
+          "aspect_ratio": "9:16",
+          "duration_sec": 10,
+          "poster": "/media/dj.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/dj-clip.mp4"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-lastcall",
+      "band_artist": "Band placeholder 05",
+      "show_event": "Show placeholder last call",
+      "date": "2026-02-12",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-lastcall-vertical",
+          "reel_type": "vertical",
+          "label": "Last call",
+          "aspect_ratio": "9:16",
+          "duration_sec": 10,
+          "poster": "/media/lastcall.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/lastcall-clip.mp4"
+        },
+        {
+          "reel_id": "reel-placeholder-still-drone",
+          "reel_type": "still",
+          "label": "Drone",
+          "aspect_ratio": "9:16",
+          "duration_sec": 0,
+          "poster": "/media/drone.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/drone.jpg"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-studio",
+      "band_artist": "Artist placeholder session",
+      "show_event": "Show placeholder studio",
+      "date": "2026-02-19",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-session",
+          "reel_type": "session",
+          "label": "Session",
+          "aspect_ratio": "16:9",
+          "duration_sec": 6,
+          "poster": "/media/studio.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/session.mp4"
+        },
+        {
+          "reel_id": "reel-placeholder-interview",
+          "reel_type": "interview",
+          "label": "Sit-down",
+          "aspect_ratio": "16:9",
+          "duration_sec": 6,
+          "poster": "/media/interview.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/interview.mp4"
+        }
+      ]
+    },
+    {
+      "performance_id": "perf-placeholder-mv",
+      "band_artist": "Artist placeholder video",
+      "show_event": "Show placeholder music video",
+      "date": "2026-02-26",
+      "venue": "Venue placeholder",
+      "rights_status": "pending_clearance",
+      "approval_status": "staging_sample",
+      "reels": [
+        {
+          "reel_id": "reel-placeholder-mv-night",
+          "reel_type": "music_video",
+          "label": "Single",
+          "aspect_ratio": "16:9",
+          "duration_sec": 6,
+          "poster": "/media/mv.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/mv-night.mp4"
+        },
+        {
+          "reel_id": "reel-placeholder-mv-street",
+          "reel_type": "music_video",
+          "label": "Performance",
+          "aspect_ratio": "16:9",
+          "duration_sec": 6,
+          "poster": "/media/mv.jpg",
+          "renditions": { "master": null, "web": null, "mobile": null, "hls": null },
+          "captions_url": null,
+          "has_audio": false,
+          "rights_status": "pending_clearance",
+          "approval_status": "staging_sample",
+          "showcase": true,
+          "local_preview": "/media/mv-street.mp4"
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@ export default function ContactStep() {
     <div className="space-y-7">
       <motion.header {...fadeUp} transition={{ duration: 0.5 }}>
         <h2 className="display text-[clamp(2rem,5vw,2.8rem)]">How do I reach you?</h2>
-        <p className="lead mt-2">Confirmation by text. Email is optional.</p>
+        <p className="lead mt-2">I’ll follow up by text. Email is optional.</p>
       </motion.header>
 
       <motion.div

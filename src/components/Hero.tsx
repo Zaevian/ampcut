@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { media } from '../data/media.ts'
+import { itemByReelId, playbackSource } from '../media/catalog.ts'
 import { go } from '../nav.ts'
 import { scrollToSection } from '../scroll.ts'
+import MediaPlayer from './MediaPlayer.tsx'
 import Nav from './Nav.tsx'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -12,8 +13,8 @@ export default function Hero() {
   const delay = (t: number) => (reduce ? 0 : t)
   const hidden = reduce ? false : { opacity: 0, y: 22, filter: 'blur(10px)' }
   const shown = { opacity: 1, y: 0, filter: 'blur(0px)' }
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [videoOk, setVideoOk] = useState(false)
+  const heroItem = itemByReelId('reel-placeholder-hero')
+  const heroSource = heroItem ? playbackSource(heroItem) : null
 
   const watchSamples = () => {
     scrollToSection('work')
@@ -28,28 +29,22 @@ export default function Hero() {
         alt=""
         aria-hidden="true"
       />
-      <video
-        ref={videoRef}
-        className={`hero-video absolute inset-0 h-full w-full transition-opacity duration-500 ${
-          videoOk ? 'opacity-100' : 'opacity-0'
-        }`}
-        src={media.hero}
-        poster={media.pit}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        onPlaying={() => setVideoOk(true)}
-        onCanPlay={(event) => {
-          event.currentTarget.muted = true
-          void event.currentTarget.play().then(
-            () => setVideoOk(true),
-            () => setVideoOk(false),
-          )
-        }}
-        onError={() => setVideoOk(false)}
-      />
+      {heroItem && heroSource ? (
+        <div className="absolute inset-0 z-[6]">
+          <MediaPlayer
+            src={heroSource.src}
+            poster={heroSource.poster}
+            title={heroItem.label}
+            durationSec={heroItem.duration_sec}
+            aspect={heroItem.aspect_ratio}
+            hasAudio={heroItem.has_audio}
+            captionsUrl={heroSource.captionsUrl}
+            variant="hero"
+            loop
+            autoPlayMuted={!reduce}
+          />
+        </div>
+      ) : null}
 
       <div
         className="pointer-events-none absolute inset-0"
@@ -147,6 +142,9 @@ export default function Hero() {
             Watch samples
           </button>
         </motion.div>
+        <p className="mt-3 font-display text-[12px] font-bold uppercase tracking-[0.14em] text-muted">
+          Hero clip is a silent preview placeholder
+        </p>
       </div>
 
       <motion.div
