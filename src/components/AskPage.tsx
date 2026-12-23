@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { sendConfirmation } from '../booking/send.ts'
 import { PHONE_DISPLAY, PHONE_E164 } from '../contact.ts'
 import { go } from '../nav.ts'
+import HoneypotField from './HoneypotField.tsx'
 import SentMark from './booking/SentMark.tsx'
 import { fadeUp, springSoft, stagger } from './booking/motion.ts'
 
@@ -19,6 +20,8 @@ export default function AskPage() {
   const [message, setMessage] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [status, setStatus] = useState<Status>('form')
+  const [honeypot, setHoneypot] = useState('')
+  const [sendError, setSendError] = useState<string | null>(null)
 
   const phoneValid = isValidPhone(phone)
   const emailValid = isValidEmail(email)
@@ -29,13 +32,25 @@ export default function AskPage() {
     setAttempted(true)
     if (!formValid || status === 'sending') return
     setStatus('sending')
+    setSendError(null)
     try {
-      await sendConfirmation({
+      const result = await sendConfirmation({
         type: 'question',
+        company: honeypot,
         question: { name, phone, email, message },
       })
+      if (email.trim() && !result.clientEmailSent) {
+        setSendError(
+          `Your question reached AmpCut, but the email copy did not send. Text ${PHONE_DISPLAY} if you need a reply sooner.`,
+        )
+      }
       setStatus('sent')
-    } catch {
+    } catch (err) {
+      setSendError(
+        err instanceof Error
+          ? err.message
+          : `Couldn’t send. Try again, or text ${PHONE_DISPLAY}.`,
+      )
       setStatus('error')
     }
   }
@@ -100,8 +115,13 @@ export default function AskPage() {
                       .
                     </p>
                     <p className="mt-2 text-[13px] text-muted">
-                      A confirmation email will be sent to {email.trim() || 'your email'}.
+                      {email.trim()
+                        ? `If delivery succeeded, a receipt email went to ${email.trim()}.`
+                        : 'No email copy was requested.'}
                     </p>
+                    {sendError ? (
+                      <p className="mt-2 text-[13px] text-orange">{sendError}</p>
+                    ) : null}
                   </div>
                 </motion.div>
                 <motion.div variants={fadeUp}>
@@ -116,8 +136,9 @@ export default function AskPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
-                className="space-y-7"
+                className="relative space-y-7"
               >
+                <HoneypotField value={honeypot} onChange={setHoneypot} />
                 <header>
                   <p className="kicker">One question</p>
                   <h2 className="display text-[clamp(2rem,5vw,2.8rem)]">Ask me a question</h2>
@@ -188,8 +209,9 @@ export default function AskPage() {
                 </div>
 
                 {status === 'error' && (
-                  <p className="text-[14px] text-orange">
-                    Couldn’t send. Try again, or text {PHONE_DISPLAY}.
+                  <p className="text-[14px] text-orange" role="alert">
+                    {sendError || `Couldn’t send. Try again, or text ${PHONE_DISPLAY}.`}{' '}
+                    Retry below, or text {PHONE_DISPLAY}.
                   </p>
                 )}
 

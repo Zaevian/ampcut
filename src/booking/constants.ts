@@ -129,6 +129,11 @@ export function formatMoney(amount: number) {
   }).format(amount)
 }
 
+export function packagePriceLabel(price: number, rateLabel: string) {
+  if (rateLabel === 'from $700' || rateLabel === 'Ask') return rateLabel
+  return formatMoney(price)
+}
+
 export function packageDisplayName(name: string, rateLabel: string) {
   return rateLabel ? `${name} · ${rateLabel}` : name
 }
