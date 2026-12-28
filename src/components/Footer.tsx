@@ -1,5 +1,6 @@
 import { EMAIL } from '../data/media.ts'
 import { PHONE_DISPLAY } from '../contact.ts'
+import { go } from '../nav.ts'
 import ContactButton from './ContactButton.tsx'
 
 export default function Footer() {
@@ -27,6 +28,13 @@ export default function Footer() {
           {EMAIL}
         </a>
       </div>
+      <button
+        type="button"
+        className="mt-6 font-display text-[12px] font-bold uppercase tracking-[0.16em] text-muted hover:text-teal"
+        onClick={() => go('/staging')}
+      >
+        Staging gallery
+      </button>
     </footer>
   )
 }

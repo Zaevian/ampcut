@@ -1,9 +1,13 @@
-import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useBooking } from '../../booking/context.tsx'
 import { formatMoney, packageDisplayName } from '../../booking/constants.ts'
+import {
+  BOOKING_STAGES,
+  lifecycleAfterSend,
+  stageHint,
+  stageLabel,
+} from '../../booking/lifecycle.ts'
 import { PHONE_DISPLAY, PHONE_E164 } from '../../contact.ts'
-import { sendConfirmation } from '../../booking/send.ts'
 import { go } from '../../nav.ts'
 import SentMark from './SentMark.tsx'
 import { fadeUp, stagger } from './motion.ts'
@@ -11,15 +15,30 @@ import { fadeUp, stagger } from './motion.ts'
 export default function ThankYouScreen() {
   const { state } = useBooking()
   const booking = state.booking
-  const firedRef = useRef(false)
-
-  useEffect(() => {
-    if (firedRef.current) return
-    firedRef.current = true
-    void sendConfirmation({ type: 'booking', booking }).catch(() => {})
-  }, [booking])
-
+  const delivery = state.delivery
   const venue = booking.venue.isCustom ? booking.venue.customText : booking.venue.name
+
+  const lifecycle = lifecycleAfterSend({
+    ownerEmailSent: Boolean(delivery?.ownerEmailSent),
+    clientEmailSent: Boolean(delivery?.clientEmailSent),
+    clientEmailProvided: Boolean(delivery?.clientEmailProvided),
+    paymentClaim: booking.payment.claim,
+  })
+
+  if (!delivery?.ownerEmailSent) {
+    return (
+      <div className="space-y-6 text-center">
+        <p className="kicker">Request not sent</p>
+        <h2 className="display mt-2 text-[clamp(2.2rem,6vw,3.2rem)]">Nothing was booked.</h2>
+        <p className="mx-auto max-w-md text-[16px] text-muted">
+          The request email did not go through. Retry from review, or text {PHONE_DISPLAY}.
+        </p>
+        <button type="button" onClick={() => go('/')} className="btn btn-line">
+          ← Back to home
+        </button>
+      </div>
+    )
+  }
 
   return (
     <motion.div
@@ -31,10 +50,11 @@ export default function ThankYouScreen() {
       <motion.div variants={fadeUp} className="space-y-4">
         <SentMark />
         <div>
-          <p className="kicker">Booking received</p>
-          <h2 className="display mt-2 text-[clamp(2.2rem,6vw,3.2rem)]">You’re all set!</h2>
+          <p className="kicker">Request received</p>
+          <h2 className="display mt-2 text-[clamp(2.2rem,6vw,3.2rem)]">Request sent.</h2>
           <p className="mx-auto mt-3 max-w-md text-[16px] text-muted">
-            I’ll reach out to you within 24 hours. If you have any immediate questions, text me at{' '}
+            This is not a confirmed booking. I’ll check availability and reach out within 24
+            hours. If you have any immediate questions, text me at{' '}
             <a
               href={`sms:${PHONE_E164}`}
               className="font-semibold text-orange underline-offset-2 hover:underline"
@@ -44,16 +64,48 @@ export default function ThankYouScreen() {
             .
           </p>
           <p className="mt-2 text-[13px] text-muted">
-            A confirmation email will be sent to {booking.contact.email?.trim() || 'your email'}.
+            {delivery.clientEmailProvided
+              ? delivery.clientEmailSent
+                ? `A request-received email went to ${booking.contact.email.trim()}.`
+                : `The request reached AmpCut, but the email copy to ${booking.contact.email.trim()} did not send.`
+              : 'No email copy was requested.'}
           </p>
         </div>
       </motion.div>
+
+      <motion.ol
+        variants={fadeUp}
+        className="mx-auto max-w-md space-y-3 rounded-2xl border border-line bg-bg p-6 text-left"
+      >
+        {BOOKING_STAGES.map((stage) => {
+          const status = lifecycle[stage]
+          return (
+            <li key={stage} className="border-b border-line pb-3 last:border-0 last:pb-0">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-semibold text-ink">{stageLabel(stage)}</p>
+                <span
+                  className={`font-display text-[12px] font-bold uppercase tracking-[0.12em] ${
+                    status === 'complete'
+                      ? 'text-teal'
+                      : status === 'failed'
+                        ? 'text-orange'
+                        : 'text-muted'
+                  }`}
+                >
+                  {status}
+                </span>
+              </div>
+              <p className="mt-1 text-[13px] text-muted">{stageHint(stage, lifecycle)}</p>
+            </li>
+          )
+        })}
+      </motion.ol>
 
       <motion.div
         variants={fadeUp}
         className="mx-auto max-w-sm space-y-3 rounded-2xl border border-line bg-bg p-6 text-left"
       >
-        <p className="kicker mb-1 text-muted">Booking summary</p>
+        <p className="kicker mb-1 text-muted">Request summary</p>
         {booking.scheduling.primaryDate && (
           <div className="flex justify-between gap-3 text-[14px]">
             <span className="text-muted">Date & time</span>
@@ -79,8 +131,10 @@ export default function ThankYouScreen() {
         )}
         <div className="flex justify-between gap-3 text-[14px]">
           <span className="text-muted">Payment</span>
-          <span className={booking.payment.paid ? 'font-semibold text-teal' : 'font-semibold text-orange'}>
-            {booking.payment.paid ? 'Paid' : 'Due at the night'}
+          <span className="font-semibold text-orange">
+            {booking.payment.claim === 'submitted_unverified'
+              ? 'Claimed · unverified'
+              : 'Unverified'}
           </span>
         </div>
       </motion.div>

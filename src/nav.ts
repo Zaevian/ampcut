@@ -14,6 +14,7 @@ export function go(path: string) {
 export function viewFromPath(pathname: string) {
   if (pathname.startsWith('/book')) return 'book' as const
   if (pathname.startsWith('/ask')) return 'ask' as const
+  if (pathname.startsWith('/staging')) return 'staging' as const
   return 'home' as const
 }
 

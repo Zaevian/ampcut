@@ -15,6 +15,7 @@ export type BookingAction =
   | { type: 'PREV' }
   | { type: 'GOTO_STEP'; payload: StepId }
   | { type: 'SET_PHASE'; payload: FlowPhase }
+  | { type: 'SET_DELIVERY'; payload: BookingState['delivery'] }
   | { type: 'UPDATE_SCHEDULING'; payload: Partial<BookingData['scheduling']> }
   | { type: 'UPDATE_PACKAGE'; payload: Partial<BookingData['package']> }
   | { type: 'PICK_PACKAGE'; payload: PackageId }
@@ -23,6 +24,7 @@ export type BookingAction =
   | { type: 'UPDATE_CONTACT'; payload: Partial<BookingData['contact']> }
   | { type: 'UPDATE_PAYMENT'; payload: Partial<BookingData['payment']> }
   | { type: 'SET_PAYMENT_METHOD'; payload: PaymentMethod }
+  | { type: 'CLAIM_PAYMENT' }
   | { type: 'ANSWER_BACKUP_QUESTION'; payload: boolean }
 
 export const createJourneyOrder = (startStep: StepId): StepId[] => {
@@ -64,7 +66,7 @@ const createEmptyBooking = (): BookingData => ({
   },
   payment: {
     method: null,
-    paid: false,
+    claim: 'none',
   },
 })
 
@@ -133,6 +135,7 @@ export const createInitialState = (
     backupQuestionAnswered: false,
     showBackupFields: false,
     phase: 'flow',
+    delivery: null,
   }
 }
 
@@ -155,6 +158,7 @@ export const bookingReducer = (
         currentJourneyIndex: 0,
         completedSteps: [],
         phase: 'flow',
+        delivery: null,
       }
     }
     case 'NEXT': {
@@ -197,6 +201,9 @@ export const bookingReducer = (
     }
     case 'SET_PHASE': {
       return { ...state, phase: action.payload }
+    }
+    case 'SET_DELIVERY': {
+      return { ...state, delivery: action.payload }
     }
     case 'UPDATE_SCHEDULING': {
       return {
@@ -253,11 +260,20 @@ export const bookingReducer = (
       }
     }
     case 'UPDATE_PAYMENT': {
+      const nextClaim =
+        action.payload.claim === 'submitted_unverified'
+          ? 'submitted_unverified'
+          : action.payload.claim === 'none'
+            ? 'none'
+            : state.booking.payment.claim
       return {
         ...state,
         booking: {
           ...state.booking,
-          payment: { ...state.booking.payment, ...action.payload },
+          payment: {
+            method: action.payload.method ?? state.booking.payment.method,
+            claim: nextClaim,
+          },
         },
       }
     }
@@ -267,9 +283,24 @@ export const bookingReducer = (
         booking: {
           ...state.booking,
           payment: {
-            ...state.booking.payment,
             method: action.payload,
-            paid: action.payload === 'in-person' ? false : state.booking.payment.paid,
+            claim:
+              action.payload === 'in-person'
+                ? 'none'
+                : state.booking.payment.claim,
+          },
+        },
+      }
+    }
+    case 'CLAIM_PAYMENT': {
+      return {
+        ...state,
+        booking: {
+          ...state.booking,
+          payment: {
+            ...state.booking.payment,
+            method: state.booking.payment.method ?? 'app',
+            claim: 'submitted_unverified',
           },
         },
       }

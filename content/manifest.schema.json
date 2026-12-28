@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ampcut.local/schemas/manifest.schema.json",
+  "title": "AmpCut media manifest",
+  "description": "Versioned catalog of performances and reels. Real approved media is referenced by CDN / Vercel Blob / object-storage URLs. Do not commit private footage, real uncleared client names, or secrets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "notice", "performances"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "media_base_url": {
+      "type": ["string", "null"],
+      "description": "Optional CDN / Blob origin. Relative rendition paths resolve against this, then fall back to local /media preview files."
+    },
+    "performances": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/performance" }
+    }
+  },
+  "$defs": {
+    "rights_status": {
+      "type": "string",
+      "enum": ["pending_clearance", "cleared", "restricted"]
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["staging_sample", "pending_review", "approved", "rejected"]
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": ["16:9", "9:16"]
+    },
+    "reel_type": {
+      "type": "string",
+      "enum": [
+        "hero",
+        "recap",
+        "vertical",
+        "session",
+        "interview",
+        "music_video",
+        "still"
+      ]
+    },
+    "renditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "master": { "type": ["string", "null"] },
+        "web": { "type": ["string", "null"] },
+        "mobile": { "type": ["string", "null"] },
+        "hls": { "type": ["string", "null"] }
+      }
+    },
+    "reel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reel_id",
+        "reel_type",
+        "label",
+        "aspect_ratio",
+        "duration_sec",
+        "poster",
+        "renditions",
+        "captions_url",
+        "has_audio",
+        "rights_status",
+        "approval_status",
+        "showcase"
+      ],
+      "properties": {
+        "reel_id": { "type": "string", "minLength": 1 },
+        "reel_type": { "$ref": "#/$defs/reel_type" },
+        "label": { "type": "string", "minLength": 1 },
+        "aspect_ratio": { "$ref": "#/$defs/aspect_ratio" },
+        "duration_sec": { "type": "number", "minimum": 0 },
+        "poster": { "type": "string", "minLength": 1 },
+        "renditions": { "$ref": "#/$defs/renditions" },
+        "captions_url": { "type": ["string", "null"] },
+        "has_audio": { "type": "boolean" },
+        "rights_status": { "$ref": "#/$defs/rights_status" },
+        "approval_status": { "$ref": "#/$defs/approval_status" },
+        "showcase": { "type": "boolean" },
+        "local_preview": {
+          "type": ["string", "null"],
+          "description": "Repo-relative preview path used when CDN URLs are absent. Placeholder files only."
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "performance_id",
+        "band_artist",
+        "show_event",
+        "date",
+        "venue",
+        "rights_status",
+        "approval_status",
+        "reels"
+      ],
+      "properties": {
+        "performance_id": { "type": "string", "minLength": 1 },
+        "band_artist": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Use a neutral placeholder until clearance. Never commit real uncleared client or band names."
+        },
+        "show_event": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "minLength": 8 },
+        "venue": { "type": "string", "minLength": 1 },
+        "rights_status": { "$ref": "#/$defs/rights_status" },
+        "approval_status": { "$ref": "#/$defs/approval_status" },
+        "reels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/reel" }
+        }
+      }
+    }
+  }
+}

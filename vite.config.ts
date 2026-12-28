@@ -21,7 +21,12 @@ function sendApi(apiKey: string | undefined): Plugin {
             try {
               const raw = Buffer.concat(chunks).toString() || '{}'
               const body = JSON.parse(raw) as unknown
-              const result = await processSend(body, apiKey)
+              const forwarded = req.headers['x-forwarded-for']
+              const ip =
+                (typeof forwarded === 'string' && forwarded.split(',')[0]?.trim()) ||
+                req.socket.remoteAddress ||
+                'unknown'
+              const result = await processSend(body, apiKey, { ip })
               const { status, ...payload } = result
               res.statusCode = status ?? 200
               res.setHeader('Content-Type', 'application/json')

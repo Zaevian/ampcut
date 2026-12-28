@@ -36,9 +36,11 @@ export interface ContactData {
   email: string
 }
 
+export type PaymentClaim = 'none' | 'submitted_unverified'
+
 export interface PaymentData {
   method: PaymentMethod | null
-  paid: boolean
+  claim: PaymentClaim
 }
 
 export interface BookingData {
@@ -55,6 +57,12 @@ export interface StepMeta {
   description: string
 }
 
+export interface DeliveryResult {
+  ownerEmailSent: boolean
+  clientEmailSent: boolean
+  clientEmailProvided: boolean
+}
+
 export interface BookingState {
   journeyOrder: StepId[]
   currentJourneyIndex: number
@@ -63,6 +71,7 @@ export interface BookingState {
   backupQuestionAnswered: boolean
   showBackupFields: boolean
   phase: FlowPhase
+  delivery: DeliveryResult | null
 }
 
 export interface QuestionPayload {

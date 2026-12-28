@@ -10,6 +10,7 @@ import Hero from './components/Hero.tsx'
 import How from './components/How.tsx'
 import NightsRail from './components/NightsRail.tsx'
 import Packages from './components/Packages.tsx'
+import StagingGallery from './components/StagingGallery.tsx'
 import Toast from './components/Toast.tsx'
 import Work from './components/Work.tsx'
 import { viewFromPath } from './nav.ts'
@@ -79,6 +80,7 @@ export default function App() {
       <Toast />
       {view === 'book' && <BookingShell key={search} />}
       {view === 'ask' && <AskPage />}
+      {view === 'staging' && <StagingGallery />}
       {view === 'home' && (
         <>
           <Hero />
